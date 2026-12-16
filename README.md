@@ -63,6 +63,11 @@ The sample data has patterns planted in it, and the report finds them:
 
 See [`docs/sample_report.md`](docs/sample_report.md) for the full report.
 
+These are illustrative findings from synthetic data, not real results. They are also observational
+comparisons between angles, not causal lift measurements: audience mix, spend allocation, campaign
+objectives and attribution can all shape them. Proving that an angle *causes* better customers needs
+a controlled test.
+
 ## Why the label check matters
 
 The repository includes a simple keyword labeler as a baseline. On the hand-labelled set it gets
@@ -77,6 +82,11 @@ python -m pipeline --labeler keywords --db /tmp/kw.db --report /tmp/kw.md
 
 The sample run uses the sample's own answer key for labels, so the analysis can be shown without a
 model key. On real data the default is Claude.
+
+To be clear about the numbers: 39 of 60 is the **keyword baseline**, not the model. The hand-labelled
+set is 12 ads with 5 fields each (60 labels). The Claude labeler is tested with simulated model
+responses (forced schema, one repair, failure after a second bad answer); its accuracy on the
+hand-labelled set is printed in the report whenever the pipeline runs with `--labeler claude`.
 
 ## Using a real ad account
 
@@ -110,7 +120,11 @@ check on real data. Orders and scripts come from your own systems; `ingest.load_
 - The Meta client is tested against recorded-style sample responses, not against a live ad account.
   API versions change; check field names against the current Marketing API before relying on it.
 - The sample is synthetic, with patterns planted on purpose. Real data is noisier, attribution
-  windows differ by account, and UTM tagging is rarely complete.
+  windows differ by account, and UTM tagging is rarely complete, which changes how many orders can
+  be joined to an ad.
+- Comparisons between angles are observational, not causal.
+- SQLite is the reference database. BigQuery or Postgres would suit production; they are not
+  implemented here.
 - Video analysis here uses scripts. Labeling from the video itself (transcripts and sampled frames)
   would plug into the same taxonomy and label check.
 
