@@ -1,0 +1,62 @@
+"""Run the whole pipeline.
+
+    python -m pipeline                      # sample data, no keys needed (labels from the sample's answer key)
+    python -m pipeline --labeler keywords   # the offline keyword baseline, to see what bad labels do
+    python -m pipeline --labeler claude     # label with Claude (needs ANTHROPIC_API_KEY)
+    python -m pipeline --source meta --since 2026-09-15   # real Meta account (needs META_ACCESS_TOKEN, META_AD_ACCOUNT_ID)
+
+Writes the database to data/ads.db and the report to data/weekly_report.md.
+"""
+import argparse
+import datetime as dt
+import json
+import pathlib
+
+from . import db, ingest, labeling, report, sample_data
+from .meta_api import MetaInsightsClient, SampleInsightsClient
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="pipeline")
+    p.add_argument("--source", choices=["sample", "meta"], default="sample")
+    p.add_argument("--labeler", choices=["answer_key", "keywords", "claude"], default=None,
+                   help="default: answer_key for sample data, claude for a real account")
+    p.add_argument("--since", default=sample_data.START.isoformat(), help="first day to load on an empty database")
+    p.add_argument("--today", default=None, help="last day to load (default: the sample's last day, or today)")
+    p.add_argument("--db", default="data/ads.db")
+    p.add_argument("--report", default="data/weekly_report.md")
+    a = p.parse_args(argv)
+
+    pathlib.Path(a.db).parent.mkdir(parents=True, exist_ok=True)
+    con = db.connect(a.db)
+    if a.source == "sample":
+        today = a.today or sample_data.END.isoformat()
+        client = SampleInsightsClient(as_of=today)
+        ads, _, orders = sample_data.build()
+        ingest.load_scripts(con, ads)
+        ingest.load_orders(con, [o for o in orders if o["created_at"] <= today])
+        hand = sample_data.hand_labels(ads)
+    else:
+        today = a.today or dt.date.today().isoformat()
+        client = MetaInsightsClient()
+        hand = json.loads(pathlib.Path("data/hand_labels.json").read_text()) if pathlib.Path("data/hand_labels.json").exists() else {}
+
+    pulled, changed = ingest.load_insights(con, client, today, a.since)
+    print(f"Pulled {pulled} ad-day rows, {changed} new or changed")
+
+    choice = a.labeler or ("answer_key" if a.source == "sample" else "claude")
+    if choice == "answer_key" and a.source != "sample":
+        raise SystemExit("The answer key exists only for sample data.")
+    labeler = {"claude": lambda: labeling.ClaudeLabeler(), "keywords": labeling.KeywordLabeler,
+               "answer_key": lambda: labeling.AnswerKeyLabeler(ads)}[choice]()
+    n = labeling.label_all(con, labeler)
+    agree = labeling.agreement(con, hand) if hand and choice != "answer_key" else None
+    print(f"Labeled {n} ads with {labeler.name}")
+
+    text = report.build(con, today, agree, labeler.name)
+    pathlib.Path(a.report).write_text(text)
+    print(f"Report written to {a.report}")
+
+
+if __name__ == "__main__":
+    main()
