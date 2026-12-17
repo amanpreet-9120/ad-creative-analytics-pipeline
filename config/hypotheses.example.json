@@ -1,0 +1,37 @@
+[
+  {
+    "id": "H1",
+    "angle": "discount",
+    "metric": "value_60d",
+    "expect": "above",
+    "statement": "Discount ads bring customers worth more than average over 60 days"
+  },
+  {
+    "id": "H2",
+    "angle": "problem_solution",
+    "metric": "value_60d",
+    "expect": "above",
+    "statement": "Problem-solution ads bring customers worth more than average over 60 days"
+  },
+  {
+    "id": "H3",
+    "angle": "ingredient_science",
+    "metric": "hook_rate",
+    "expect": "above",
+    "statement": "Ingredient-science openings stop the scroll better than average"
+  },
+  {
+    "id": "H4",
+    "angle": "social_proof",
+    "metric": "conversion",
+    "expect": "above",
+    "statement": "Social-proof ads convert better than average"
+  },
+  {
+    "id": "H5",
+    "angle": "founder_story",
+    "metric": "conversion",
+    "expect": "above",
+    "statement": "Founder-story ads convert better than average"
+  }
+]

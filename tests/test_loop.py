@@ -12,7 +12,7 @@ def sample_db():
     ingest.load_scripts(con, ads)
     ingest.load_orders(con, orders)
     ingest.load_insights(con, SampleInsightsClient(as_of=end), end, sample_data.START.isoformat())
-    labeling.label_all(con, labeling.AnswerKeyLabeler(ads))
+    labeling.label_all(con, labeling.ReferenceLabeler(ads))
     return con, end
 
 

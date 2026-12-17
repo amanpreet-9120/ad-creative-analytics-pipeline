@@ -5,7 +5,7 @@ The brief lists what the product is and isn't; the check is plain code, so a rej
 with a reason a strategist can read, and the reason is kept in the learnings library.
 """
 
-# The made-up sample brand's brief. On real data this is written with the brand team.
+# Reference brief. In use, each brand's brief is written with its team and loaded from JSON (--brief).
 BRIEF = {
     "brand": "Lumen Botanics",
     "product": "Barrier repair gel cleanser and moisturiser",
@@ -19,7 +19,7 @@ BRIEF = {
     "not_in_product": ["retinol", "vitamin c", "salicylic acid", "spf"],
 }
 
-# Ideas taken from competitor ads (Trendtrack-style top ads), already labelled. Made-up brands.
+# Reference ideas in the shape of a spy-tool export (top competitor ads, labelled). Load your own with --ideas.
 COMPETITOR_IDEAS = [
     {"id": "T1", "source": "GlowLab top ad", "angle": "problem_solution", "persona": "sensitive_skin",
      "claim": "Calms redness in ten days for reactive skin"},

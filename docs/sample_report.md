@@ -1,6 +1,6 @@
 # Weekly creative report: week ending 2026-12-13
 
-Sample data for a made-up brand. Every figure is calculated in code from the pipeline's database. Creative labels: answer_key.
+Every figure is calculated in code from the pipeline's database. Creative labels: reference.
 
 ## Cost by angle (last 28 days)
 

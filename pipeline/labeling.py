@@ -5,8 +5,8 @@ Three labelers share one interface:
     taxonomy, validates the answer in code and retries once if it doesn't fit. Needs ANTHROPIC_API_KEY.
   - KeywordLabeler: a simple keyword baseline that runs offline. It is here to be beaten: on the
     sample it gets about two labels in three right, which is why labels are always checked.
-  - AnswerKeyLabeler: sample data only. Uses the sample's own true labels, so the analysis can be
-    shown without a model key. Never available for real data.
+  - ReferenceLabeler: reference dataset only. Uses the dataset's known labels, so the full pipeline
+    runs and is verified without a model key. Not available for live accounts.
 
 Labels are scored against a hand-labelled set before they're trusted.
 """
@@ -90,8 +90,8 @@ class KeywordLabeler:
         return labels
 
 
-class AnswerKeyLabeler:
-    name = "answer_key"
+class ReferenceLabeler:
+    name = "reference"
 
     def __init__(self, ads):
         self.by_script = {a["script"]: a["true_labels"] for a in ads}

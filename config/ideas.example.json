@@ -1,0 +1,37 @@
+[
+  {
+    "id": "T1",
+    "source": "GlowLab top ad",
+    "angle": "problem_solution",
+    "persona": "sensitive_skin",
+    "claim": "Calms redness in ten days for reactive skin"
+  },
+  {
+    "id": "T2",
+    "source": "DermaNova top ad",
+    "angle": "ingredient_science",
+    "persona": "anti_aging",
+    "claim": "Retinol night serum that smooths fine lines"
+  },
+  {
+    "id": "T3",
+    "source": "PureSkin top ad",
+    "angle": "problem_solution",
+    "persona": "acne_prone",
+    "claim": "Cures acne permanently in two weeks"
+  },
+  {
+    "id": "T4",
+    "source": "SunVeil top ad",
+    "angle": "routine",
+    "persona": "busy_parent",
+    "claim": "One step: moisturiser with SPF 50 for the school run"
+  },
+  {
+    "id": "T5",
+    "source": "KindFace top ad",
+    "angle": "social_proof",
+    "persona": "busy_parent",
+    "claim": "The cleanser busy parents keep reordering"
+  }
+]

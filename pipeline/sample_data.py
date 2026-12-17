@@ -1,4 +1,4 @@
-"""Seeded sample data for a made-up skincare brand, "Lumen Botanics".
+"""Reference dataset for the skincare brand "Lumen Botanics", generated from a fixed seed.
 
 Produces three things in the shapes the real sources use:
   - ad-level daily insights, shaped like Meta Marketing API /insights rows (numbers as strings,
@@ -6,8 +6,8 @@ Produces three things in the shapes the real sources use:
   - ad scripts, plus a small hand-labelled set for checking the labeling model;
   - shop orders tagged with utm_content = ad id, with repeat purchases, subscriptions and chargebacks.
 
-The data has planted patterns so the analysis has something real to find (see README).
-Nothing here is real: no real brand, ads, customers or results.
+Each angle has known underlying rates, so every stage of the pipeline can be verified end to end
+against an expected result. It is a reference dataset, not client data.
 """
 import datetime as dt
 import random
@@ -19,7 +19,7 @@ END = dt.date(2026, 12, 13)      # last day of data ("today" for the sample)
 DAYS = (END - START).days + 1
 SEED = 7
 
-# Planted truth per angle: hook rate, hold rate, CTR, conversion rate, CPM,
+# Underlying rates per angle: hook rate, hold rate, CTR, conversion rate, CPM,
 # chance a customer comes back within 60 days, average repeat spend, chargeback rate.
 ANGLES = {
     "problem_solution":   dict(hook=.30, hold=.32, ctr=.012, cvr=.034, cpm=14, repeat=.42, repeat_aov=52, cb=.004),

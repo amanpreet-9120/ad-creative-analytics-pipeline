@@ -1,0 +1,44 @@
+{
+  "brand": "Lumen Botanics",
+  "product": "Barrier repair gel cleanser and moisturiser",
+  "ingredients": [
+    "niacinamide",
+    "ceramides",
+    "panthenol"
+  ],
+  "benefits": [
+    "calms redness",
+    "repairs the skin barrier",
+    "keeps moisture in",
+    "gentle on sensitive skin"
+  ],
+  "angles": [
+    "problem_solution",
+    "social_proof",
+    "ingredient_science",
+    "routine",
+    "founder_story",
+    "discount"
+  ],
+  "personas": [
+    "busy_parent",
+    "skincare_beginner",
+    "acne_prone",
+    "anti_aging",
+    "sensitive_skin"
+  ],
+  "banned_claims": [
+    "cure",
+    "cures",
+    "permanently",
+    "guaranteed results",
+    "sun protection",
+    "overnight results"
+  ],
+  "not_in_product": [
+    "retinol",
+    "vitamin c",
+    "salicylic acid",
+    "spf"
+  ]
+}

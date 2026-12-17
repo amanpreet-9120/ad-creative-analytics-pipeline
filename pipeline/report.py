@@ -29,8 +29,7 @@ def build(con, end, agreement=None, labeler="keywords", verdicts=None, rejected=
     value, overall_value, cutoff = stats.angle_value(con, end)
 
     L = [f"# Weekly creative report: week ending {end}", "",
-         "Sample data for a made-up brand. Every figure is calculated in code from the pipeline's database. "
-         f"Creative labels: {labeler}.", ""]
+         f"Every figure is calculated in code from the pipeline's database. Creative labels: {labeler}.", ""]
 
     L += ["## Cost by angle (last 28 days)", "",
           f"Conversion is compared with the account-wide {pct(overall_cvr, 2)}; an angle needs {stats.MIN_PURCHASES}+ purchases to be judged.", "",

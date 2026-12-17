@@ -72,11 +72,11 @@ class AgreementTest(unittest.TestCase):
         self.assertEqual(total, 60)                 # 12 ads x 5 fields
         self.assertLess(matched, total)             # the baseline is not good enough, and the check shows it
 
-    def test_answer_key_matches_hand_labels(self):
+    def test_reference_labels_match_hand_labels(self):
         con = db.connect(":memory:")
         ads, _, _ = sample_data.build()
         ingest.load_scripts(con, ads)
-        labeling.label_all(con, labeling.AnswerKeyLabeler(ads))
+        labeling.label_all(con, labeling.ReferenceLabeler(ads))
         agree = labeling.agreement(con, sample_data.hand_labels(ads))
         self.assertTrue(all(m == t for m, t in agree.values()))
 

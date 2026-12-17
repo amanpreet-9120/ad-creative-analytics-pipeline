@@ -1,4 +1,4 @@
-"""End to end on the sample: the report must find the patterns planted in the data, and nothing it can't support."""
+"""End to end on the reference dataset: the report must find its known effects, and claim nothing it can't support."""
 import tempfile
 import unittest
 from pathlib import Path
