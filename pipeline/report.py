@@ -20,7 +20,7 @@ def money(x):
     return "n/a" if x is None else f"${x:,.2f}"
 
 
-def build(con, end, agreement=None, labeler="keywords"):
+def build(con, end, agreement=None, labeler="keywords", verdicts=None, rejected=None):
     end_d = dt.date.fromisoformat(end)
     week = ((end_d - dt.timedelta(days=6)).isoformat(), end)
     month = ((end_d - dt.timedelta(days=27)).isoformat(), end)
@@ -64,6 +64,13 @@ def build(con, end, agreement=None, labeler="keywords"):
     L += ["", "## Key learnings", ""] + [f"- {x}" for x in learnings(costs, value, ads)]
     L += ["", "## Next tests", ""] + [f"- {x}" for x in next_tests(costs, value, ads)]
 
+    if verdicts:
+        L += ["", "## Hypotheses", "", "Registered before the test window; judged in code with the evidence rules above.", "",
+              "| ID | Hypothesis | Verdict | Evidence |", "|---|---|---|---|"]
+        L += [f"| {v['id']} | {v['statement']} | {v['verdict']} | {v['detail']} |" for v in verdicts]
+    if rejected is not None:
+        L += ["", "## Product fit", "", f"{len(rejected)} competitor ideas rejected before any script was written:", ""]
+        L += [f"- {r['source']}, \"{r['claim']}\": {'; '.join(r['reasons'])}" for r in rejected]
     if agreement:
         L += ["", f"## Label check ({labeler} labels against the hand-labelled set)", "",
               "| Field | Matches |", "|---|---|"]

@@ -61,3 +61,23 @@ Weak stage = the stage furthest below the median of ads with 20,000+ impressions
 - discount: tighten the middle; people start watching but don't stay (1 ad: LB_discount_pattern_interrupt_18).
 - problem_solution: test a new first line or opening shot (1 ad: LB_problem_solution_question_05).
 - founder_story: give it enough budget to reach 50 purchases before judging it.
+
+## Hypotheses
+
+Registered before the test window; judged in code with the evidence rules above.
+
+| ID | Hypothesis | Verdict | Evidence |
+|---|---|---|---|
+| H1 | Discount ads bring customers worth more than average over 60 days | rejected | $25.98 against $49.45 account-wide, 423 customers |
+| H2 | Problem-solution ads bring customers worth more than average over 60 days | confirmed | $62.53 against $49.45 account-wide, 282 customers |
+| H3 | Ingredient-science openings stop the scroll better than average | rejected | 17.46% against 29.04% account-wide, 545,182 impressions |
+| H4 | Social-proof ads convert better than average | rejected | 2.78% against 3.34% account-wide, 218 purchases |
+| H5 | Founder-story ads convert better than average | not enough data | 4.52% against 3.34% account-wide, 30 purchases |
+
+## Product fit
+
+3 competitor ideas rejected before any script was written:
+
+- DermaNova top ad, "Retinol night serum that smooths fine lines": relies on retinol, which the product doesn't contain
+- PureSkin top ad, "Cures acne permanently in two weeks": makes a claim the brand can't make: 'cures'; makes a claim the brand can't make: 'permanently'
+- SunVeil top ad, "One step: moisturiser with SPF 50 for the school run": relies on SPF, which the product doesn't contain

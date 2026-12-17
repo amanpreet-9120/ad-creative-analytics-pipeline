@@ -5,14 +5,15 @@
     python -m pipeline --labeler claude     # label with Claude (needs ANTHROPIC_API_KEY)
     python -m pipeline --source meta --since 2026-09-15   # real Meta account (needs META_ACCESS_TOKEN, META_AD_ACCOUNT_ID)
 
-Writes the database to data/ads.db and the report to data/weekly_report.md.
+Writes the database to data/ads.db, the report to data/weekly_report.md and, on sample data,
+the next script brief to data/next_brief.md.
 """
 import argparse
 import datetime as dt
 import json
 import pathlib
 
-from . import db, ingest, labeling, report, sample_data
+from . import db, hypotheses, ingest, labeling, product_fit, report, sample_data
 from .meta_api import MetaInsightsClient, SampleInsightsClient
 
 
@@ -53,7 +54,17 @@ def main(argv=None):
     agree = labeling.agreement(con, hand) if hand and choice != "answer_key" else None
     print(f"Labeled {n} ads with {labeler.name}")
 
-    text = report.build(con, today, agree, labeler.name)
+    verdicts = rejected = None
+    if a.source == "sample":   # on real data, hypotheses and competitor ideas come from your team's registry
+        hypotheses.register(con, hypotheses.SAMPLE_HYPOTHESES, on=sample_data.START.isoformat())
+        _, rejected = product_fit.screen(product_fit.COMPETITOR_IDEAS)
+        hypotheses.record_fit_rejections(con, rejected, today)
+        verdicts = hypotheses.judge(con, today)
+        brief_path = pathlib.Path(a.report).with_name("next_brief.md")
+        brief_path.write_text(hypotheses.build_brief(con, product_fit.BRIEF))
+        print(f"Judged {len(verdicts)} hypotheses; script brief written to {brief_path}")
+
+    text = report.build(con, today, agree, labeler.name, verdicts, rejected)
     pathlib.Path(a.report).write_text(text)
     print(f"Report written to {a.report}")
 
